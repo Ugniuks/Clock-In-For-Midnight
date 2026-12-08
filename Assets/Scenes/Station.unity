@@ -11542,8 +11542,8 @@ MonoBehaviour:
   - {fileID: 195971160}
   - {fileID: 850865893}
   finish: {fileID: 850865893}
-  minSpawnTime: 1
-  maxSpawnTime: 5
+  minSpawnTime: 5
+  maxSpawnTime: 60
   minGapFromSpawn: 6
   register: {fileID: 504066253}
   waitBeforeReaction: 2
