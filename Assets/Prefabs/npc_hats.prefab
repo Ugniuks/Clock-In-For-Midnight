@@ -657,10 +657,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Customer
   minStops: 1
   maxStops: 10
-  pickChance: 0.7
+  pickChance: 0.6
   browseTime: 1.5
   basket: []
-  hotdogChance: 0.5
+  hotdogChance: 0.4
   bubble: {fileID: 1481222631252071900}
   voice: {fileID: 4471872841674834758}
   speakSound: {fileID: 8300000, guid: 857643a78c0aa41498ef68f331dd4e69, type: 3}

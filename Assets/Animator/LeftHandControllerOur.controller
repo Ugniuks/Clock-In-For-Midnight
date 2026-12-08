@@ -74,7 +74,7 @@ BlendTree:
     m_DirectBlendParameter: Grip
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: -1816259173017042514, guid: ffe045f437c6ab14aa80f892fdf2b6db, type: 3}
+    m_Motion: {fileID: -3166608608248596270, guid: ffe045f437c6ab14aa80f892fdf2b6db, type: 3}
     m_Threshold: 0.33333334
     m_Position: {x: 0, y: 1}
     m_TimeScale: 1
