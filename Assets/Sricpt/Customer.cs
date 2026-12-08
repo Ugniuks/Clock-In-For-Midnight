@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Pool;
@@ -7,7 +8,7 @@ using UnityEngine.Pool;
 public class Customer : MonoBehaviour
 {
     [Header("Route")]
-    public int minStops = 1; // Minimum number of stops before reaching the final point
+    public int minStops = 1; 
     public int maxStops = 10;
     Vector3 spawnPosition;
 
@@ -23,6 +24,40 @@ public class Customer : MonoBehaviour
     public List<GameObject> basket = new List<GameObject>();
     bool busy;
 
+    [Header("Hotdog")]
+    public float hotdogChance = 1f;   
+    bool wantsHotdog;
+
+    [Header("Dialogue")]
+    [SerializeField] private TMP_Text bubble;
+    [SerializeField] private AudioSource voice;
+    [SerializeField] private AudioClip speakSound;
+
+    void Say(string line)
+    {
+        Debug.Log($"Say -> bubble: {bubble}, voice: {voice}, clip: {speakSound}");
+        if (bubble == null) return;
+
+        bubble.text = line;
+        bubble.gameObject.SetActive(true);
+
+        if (voice != null && speakSound != null)
+        {
+            voice.pitch = Random.Range(0.9f, 1.2f);   
+            voice.PlayOneShot(speakSound);
+        }
+    }
+    void HideBubble()
+    {
+        if (bubble != null) bubble.gameObject.SetActive(false);
+    }
+
+    IEnumerator HideBubbleAfter(float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
+        HideBubble();
+    }
+
     public void SetPool(IObjectPool<Customer> pool)
     {
         Customerpool = pool;
@@ -33,16 +68,16 @@ public class Customer : MonoBehaviour
     public void OnSpawn()
     {
         agent = GetComponent<NavMeshAgent>();
-        spawnPosition = transform.position;   // new
+        spawnPosition = transform.position;   
         route.Clear();
         index = 0;
         basket.Clear();
         busy = false;
+        HideBubble();
 
-        // Only look the points up once, not on every reuse from the pool
         if (allPoints == null)
         {
-            var found = GameObject.FindGameObjectsWithTag("WayPoint");
+            var found = GameObject.FindGameObjectsWithTag("Shelf");
             allPoints = new Transform[found.Length];
             for (int i = 0; i < found.Length; i++)
                 allPoints[i] = found[i].transform;
@@ -50,6 +85,7 @@ public class Customer : MonoBehaviour
             finalPoint = GameObject.FindGameObjectWithTag("FinalPoint").transform;
         }
 
+        wantsHotdog = Random.value < hotdogChance;
         BuildRoute();
         MoveToNext();
     }
@@ -64,9 +100,9 @@ public class Customer : MonoBehaviour
         {
             int pick = Random.Range(0, pool.Count);
             route.Add(pool[pick]);
-            pool.RemoveAt(pick);        // no repeats
+            pool.RemoveAt(pick);       
         }
-        route.Add(finalPoint);          // always last
+        route.Add(finalPoint);          
     }
     void MoveToNext()
     {
@@ -75,7 +111,6 @@ public class Customer : MonoBehaviour
     }
 
 
-    // Update is called once per frame
     void Update()
     {
         if (busy || index >= route.Count || agent.pathPending) return;
@@ -107,7 +142,7 @@ public class Customer : MonoBehaviour
 
         if (route[index] == finalPoint)
         {
-            yield return CheckoutRoutine();   // go join the line instead of walking to the register
+            yield return CheckoutRoutine();   
             yield break;
         }
 
@@ -117,8 +152,7 @@ public class Customer : MonoBehaviour
 
     IEnumerator CheckoutRoutine()
     {
-        // nothing to buy: skip the line and leave
-        if (basket.Count == 0)
+        if (!wantsHotdog && basket.Count == 0)
         {
             yield return LeaveRoutine();
             yield break;
@@ -143,19 +177,29 @@ public class Customer : MonoBehaviour
             yield return null;
         }
 
-        yield return counter.Serve(basket);
+        if (!wantsHotdog)
+            Say("Hello!");
+        else if (basket.Count > 0)
+            Say("These, and one hotdog, please!");
+        else
+            Say("One hotdog, please!");
+
+        yield return counter.Serve(basket, wantsHotdog);
         basket.Clear();
         counter.Leave(this);
+
+        Say("Thank you!");
+        StartCoroutine(HideBubbleAfter(2f));
 
         yield return LeaveRoutine();
     }
 
     IEnumerator LeaveRoutine()
     {
-        index = route.Count;                  // route is finished, Update() skips it
+        index = route.Count;                  
 
         agent.SetDestination(spawnPosition);
-        yield return null;                    // give the path a frame to calculate
+        yield return null;                    
         while (agent.pathPending || agent.remainingDistance > agent.stoppingDistance)
             yield return null;
 

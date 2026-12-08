@@ -6,17 +6,18 @@ TagManager:
   tags:
   - Teleport
   - Anchor
-  - WayPoint
   - FinalPoint
   - Button
+  - Shelf
+  - Npc
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Objects
   - Water
   - UI
-  - 
+  - Light
   - 
   - 
   - 
