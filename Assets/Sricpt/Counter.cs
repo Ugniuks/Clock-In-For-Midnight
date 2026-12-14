@@ -1,7 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Counter : MonoBehaviour
 {
@@ -20,7 +21,26 @@ public class Counter : MonoBehaviour
 
     [SerializeField] private HotDogZone hotdogZone;
     private bool hotdogPressed;
+    private bool isLoading;
 
+    private bool serving;
+    private float welcomeTimer;
+    private const float WelcomeDelay = 10f;
+
+    void OnEnable()
+    {
+        TimeManager.OnHourChanged += UpdateTime;   
+    }
+
+    void OnDisable()
+    {
+        TimeManager.OnHourChanged -= UpdateTime;
+    }
+
+    void Start()
+    {
+        ShowText("Welcome");
+    }
 
     public void PressPayButton()
     {
@@ -35,10 +55,34 @@ public class Counter : MonoBehaviour
         if (display != null) display.text = text;
     }
 
-    
+    void Update()
+    {
+        if (welcomeTimer > 0f)
+        {
+            welcomeTimer -= Time.deltaTime;
+            if (welcomeTimer <= 0f && !serving)
+                ShowText("Welcome");
+        }
+    }
+
+    public void UpdateTime()
+    {
+        if (serving) return;   
+        ShowText($"Time: {TimeManager.Hour:00}:{TimeManager.Minute:00}");
+        welcomeTimer = WelcomeDelay;
+    }
+
+    public void LoadScene(string sceneName)
+    {
+        if (isLoading) return;
+        isLoading = true;
+        SceneManager.LoadScene((sceneName));
+    }
 
     public IEnumerator Serve(List<GameObject> basket, bool wantsHotdog)
     {
+        serving = true;
+        welcomeTimer = 0f;
         var spawned = new List<PurchableItem>();
 
         for (int i = 0; i < basket.Count && i < itemSpots.Length; i++)
@@ -101,10 +145,11 @@ public class Counter : MonoBehaviour
             Destroy(dog.gameObject);
         }
 
-        money += total;
+        TotalMoneyAmount.TotalMoney += total;
         ShowText("Paid!");
         yield return new WaitForSeconds(1f);
-        ShowText("");
+        serving = false;
+        ShowText("Welcome");
     }
     public Vector3 GetSpot(int position)
     {
@@ -117,4 +162,6 @@ public class Counter : MonoBehaviour
         position = Mathf.Clamp(position, 0, queueSpots.Length - 1);
         return queueSpots[position].position;
     }
+
+ 
 }

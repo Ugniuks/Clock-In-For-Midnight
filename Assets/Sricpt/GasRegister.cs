@@ -64,7 +64,7 @@ public class GasRegister : MonoBehaviour
 
         if (correct)
         {
-            totalMoney += total;   
+            TotalMoneyAmount.TotalMoney += total;   
             onCorrect.Invoke();
         }
         else

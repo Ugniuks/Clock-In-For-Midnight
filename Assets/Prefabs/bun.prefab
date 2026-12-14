@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 6474523441043326600}
   - component: {fileID: 2545429474947238126}
   m_Layer: 0
-  m_Name: Bun
+  m_Name: bun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -33,7 +33,7 @@ Transform:
   m_GameObject: {fileID: 2959262436375506070}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.916913, y: 0.974, z: -1.3958223}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:

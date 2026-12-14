@@ -41,15 +41,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 9aa8167c9344df24fb832243869d2a0c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.232501
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9aa8167c9344df24fb832243869d2a0c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.90928495
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9aa8167c9344df24fb832243869d2a0c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.7553278
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9aa8167c9344df24fb832243869d2a0c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -57,7 +57,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9aa8167c9344df24fb832243869d2a0c, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.000000037748947
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9aa8167c9344df24fb832243869d2a0c, type: 3}
       propertyPath: m_LocalRotation.y
@@ -65,7 +65,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9aa8167c9344df24fb832243869d2a0c, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9aa8167c9344df24fb832243869d2a0c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -146,8 +146,8 @@ MonoBehaviour:
   state: 0
   cookTime: 8
   rend: {fileID: -7511558181221131132, guid: 9aa8167c9344df24fb832243869d2a0c, type: 3}
-  rawMat: {fileID: -304303327864651616, guid: bf6cfcbf9a06adb4aaf4cff7b56d61e6, type: 3}
-  cookedMat: {fileID: -9207257724671142640, guid: 048661fcd58ec254380d46dc4c2d7b5c, type: 3}
+  rawMat: {fileID: -4874588203874471663, guid: 9aa8167c9344df24fb832243869d2a0c, type: 3}
+  cookedMat: {fileID: 2100000, guid: 84c2312c20ace0645a99518907c87196, type: 2}
 --- !u!54 &3746245230904441364
 Rigidbody:
   m_ObjectHideFlags: 0
