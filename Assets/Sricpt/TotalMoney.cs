@@ -8,7 +8,10 @@ public class TotalMoney : MonoBehaviour
     public GasRegister GasRegister;
     public int totalCash;
 
-
+    private void Start()
+    {
+        TotalMoneyAmount.Reset();
+    }
     void Update()
     {
         totalCash = (int)TotalMoneyAmount.TotalMoney;

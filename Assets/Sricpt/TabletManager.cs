@@ -16,8 +16,10 @@ public class TabletManager : MonoBehaviour
 
     void Update()
     {
+        int totalCash = Counter.money + (int)GasRegister.totalMoney;
+        totalCash = (int)TotalMoneyAmount.TotalMoney;
         if (TotalCashPanel.activeSelf)
-            display.text = $"Total earned: {Counter.money + (int)GasRegister.totalMoney}";
+            display.text = $"Total earned: {totalCash}";
     }
 
     public void BackButton(GameObject panel)
