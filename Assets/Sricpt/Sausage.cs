@@ -15,14 +15,38 @@ public class Sausage : MonoBehaviour
     float cookProgress;
     bool onStove;
 
+    [SerializeField] private AudioClip cookSound;
+    [SerializeField, Range(0f, 1f)] private float volume = 1f;
+    AudioSource audioSource;
+
 
     void Awake()
     {
         rend = GetComponent<Renderer>();
         grab = GetComponent<XRGrabInteractable>();
-    }
-    public void SetOnStove(bool value) => onStove = value;
 
+        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.clip = cookSound;
+        audioSource.loop = true;
+        audioSource.playOnAwake = false;
+        audioSource.spatialBlend = 1f;  
+        audioSource.volume = volume;
+    }
+    public void SetOnStove(bool value)
+    {
+        onStove = value;
+
+        if (state == State.Cooked) return;
+
+        if (onStove)
+        {
+            if (!audioSource.isPlaying) audioSource.Play();
+        }
+        else
+        {
+            audioSource.Stop();
+        }
+    }
     void Update()
     {
         if (!onStove || state == State.Cooked) return;
@@ -33,6 +57,7 @@ public class Sausage : MonoBehaviour
         {
             state = State.Cooked;
             rend.material = cookedMat;
+            audioSource.Stop();
 
             grab.interactionLayers = grab.interactionLayers.value | InteractionLayerMask.GetMask("HotDogSocket");
         }

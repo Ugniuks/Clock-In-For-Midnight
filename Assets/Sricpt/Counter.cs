@@ -122,9 +122,7 @@ public class Counter : MonoBehaviour
                 lastKey = key;
 
                 string text = $"Total: {sum}";
-                if (wantsHotdog && dog == null)
-                    text += hotdogZone.HasHotDog ? "\nPress the hotdog button" : "\nWants: hotdog";
-                else if (ready)
+                if (ready)
                     text += "\nPress to pay";
 
                 ShowText(text);

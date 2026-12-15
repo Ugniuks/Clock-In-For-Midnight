@@ -148,6 +148,8 @@ MonoBehaviour:
   rend: {fileID: -7511558181221131132, guid: 9aa8167c9344df24fb832243869d2a0c, type: 3}
   rawMat: {fileID: -4874588203874471663, guid: 9aa8167c9344df24fb832243869d2a0c, type: 3}
   cookedMat: {fileID: 2100000, guid: 84c2312c20ace0645a99518907c87196, type: 2}
+  cookSound: {fileID: 8300000, guid: 058584e43669aa94b83aae59f759de0d, type: 3}
+  volume: 1
 --- !u!54 &3746245230904441364
 Rigidbody:
   m_ObjectHideFlags: 0
